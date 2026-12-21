@@ -38,6 +38,7 @@ enum SettingsSearchDestination {
   worldBook,
   memory,
   networkProxy,
+  clientCertificates,
   backup,
   storage,
   scheduledTasks,
@@ -86,6 +87,8 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.worldBook => l.settingsPageWorldBook,
     SettingsSearchDestination.memory => l.settingsPageMemory,
     SettingsSearchDestination.networkProxy => l.settingsPageNetworkProxy,
+    SettingsSearchDestination.clientCertificates =>
+      l.settingsPageClientCertificates,
     SettingsSearchDestination.backup => l.settingsPageBackup,
     SettingsSearchDestination.storage => l.settingsPageChatStorage,
     SettingsSearchDestination.scheduledTasks => l.scheduledTasksTitle,
@@ -127,6 +130,7 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.worldBook => LucideIcons.bookOpen,
     SettingsSearchDestination.memory => LucideIcons.brain,
     SettingsSearchDestination.networkProxy => LucideIcons.ethernetPort,
+    SettingsSearchDestination.clientCertificates => LucideIcons.fileKey,
     SettingsSearchDestination.backup => LucideIcons.database,
     SettingsSearchDestination.storage => LucideIcons.hardDrive,
     SettingsSearchDestination.scheduledTasks => LucideIcons.clock,
@@ -490,6 +494,14 @@ class SettingsSearchIndex {
       (l) => l.settingsPageNetworkProxy,
       page: true,
       keywords: 'network proxy socks http 网络 網路 代理 端口 埠',
+    );
+    add(
+      'clientCertificates',
+      SettingsSearchDestination.clientCertificates,
+      (l) => l.settingsPageClientCertificates,
+      page: true,
+      keywords:
+          'client certificate mtls tls ssl p12 pfx pem pkcs12 客户端证书 客戶端憑證 证书 憑證',
     );
     add(
       'backup',

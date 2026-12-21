@@ -143,6 +143,7 @@ class ProviderBalanceService {
     config.proxyPort,
     config.proxyUsername,
     config.proxyPassword,
+    config.clientCertificateId,
   ];
 
   static Uri balanceUri(ProviderConfig config) {

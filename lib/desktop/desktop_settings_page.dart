@@ -99,6 +99,8 @@ import 'setting/scheduled_tasks_pane.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
 import 'setting/hotkeys_pane.dart';
 import 'setting/network_proxy_pane.dart';
+import 'setting/client_certificates_pane.dart';
+import '../features/settings/widgets/client_certificate_field.dart';
 import 'setting/auto_retry_pane.dart';
 import 'setting/about_pane.dart';
 import 'setting/stats_pane.dart';
@@ -153,6 +155,7 @@ enum _SettingsMenuItem {
   memory,
   tts,
   networkProxy,
+  clientCertificates,
   backup,
   scheduledTasks,
   hotkeys,
@@ -212,6 +215,8 @@ class _DesktopSettingsPageState extends State<DesktopSettingsPage> {
       SettingsSearchDestination.worldBook => _SettingsMenuItem.worldBook,
       SettingsSearchDestination.memory => _SettingsMenuItem.memory,
       SettingsSearchDestination.networkProxy => _SettingsMenuItem.networkProxy,
+      SettingsSearchDestination.clientCertificates =>
+        _SettingsMenuItem.clientCertificates,
       SettingsSearchDestination.backup => _SettingsMenuItem.backup,
       SettingsSearchDestination.scheduledTasks =>
         _SettingsMenuItem.scheduledTasks,
@@ -380,6 +385,10 @@ class _DesktopSettingsPageState extends State<DesktopSettingsPage> {
                       return const DesktopNetworkProxyPane(
                         key: ValueKey('networkProxy'),
                       );
+                    case _SettingsMenuItem.clientCertificates:
+                      return const DesktopClientCertificatesPane(
+                        key: ValueKey('clientCertificates'),
+                      );
                     case _SettingsMenuItem.backup:
                       return const DesktopBackupPane(key: ValueKey('backup'));
                     case _SettingsMenuItem.scheduledTasks:
@@ -491,6 +500,11 @@ class _SettingsMenu extends StatelessWidget {
         _SettingsMenuItem.networkProxy,
         lucide.Lucide.EthernetPort,
         l10n.settingsPageNetworkProxy,
+      ),
+      (
+        _SettingsMenuItem.clientCertificates,
+        lucide.Lucide.FileKey,
+        l10n.settingsPageClientCertificates,
       ),
       (
         _SettingsMenuItem.backup,

@@ -1411,6 +1411,7 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
       cfg.proxyPort,
       cfg.proxyUsername,
       cfg.proxyPassword,
+      cfg.clientCertificateId,
       cfg.customHeaders,
       cfg.customBody,
       model['type'],

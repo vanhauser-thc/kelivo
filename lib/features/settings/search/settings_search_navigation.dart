@@ -24,6 +24,7 @@ import '../pages/memory_settings_page.dart';
 import '../pages/message_style_settings_page.dart';
 import '../pages/mobile_background_settings_page.dart';
 import '../pages/network_proxy_page.dart';
+import '../pages/client_certificates_page.dart';
 import '../pages/phone_control_settings_page.dart';
 import '../pages/sponsor_page.dart';
 import '../pages/storage_space_page.dart';
@@ -72,6 +73,8 @@ Future<void> openMobileSettingsSearchResult(
     SettingsSearchDestination.worldBook => const WorldBookPage(),
     SettingsSearchDestination.memory => const MemorySettingsPage(),
     SettingsSearchDestination.networkProxy => const NetworkProxyPage(),
+    SettingsSearchDestination.clientCertificates =>
+      const ClientCertificatesPage(),
     SettingsSearchDestination.backup => const BackupPage(),
     SettingsSearchDestination.storage => const StorageSpacePage(),
     SettingsSearchDestination.scheduledTasks => const ScheduledTasksPage(),
